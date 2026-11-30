@@ -50,14 +50,3 @@ npx serve .
 ```
 
 Luego visita `http://localhost:3000` en tu navegador.
-
----
-
-## Despliegue en GitHub Pages
-
-1. Sube los cambios a la rama `main` del repositorio: https://github.com/Josuesitoio/backoffice
-2. En GitHub, entra a **Settings → Pages**.
-3. En **Source / Build and deployment**, selecciona **Deploy from a branch**, rama **`main`** y carpeta **`/ (root)`**.
-4. Guarda los cambios para publicar el sitio en:
-
-https://josuesitoio.github.io/backoffice/
