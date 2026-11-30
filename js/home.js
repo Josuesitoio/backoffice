@@ -2,6 +2,7 @@ import {
   clearSession,
   createProject,
   deleteProject,
+  getProjectById,
   getProjects,
   getStoredUser,
   getUserId,
@@ -151,8 +152,32 @@ function buildProjectCard(project) {
     repoLinkEl.hidden = true;
   }
 
-  editButton.addEventListener("click", () => {
-    openForm(project);
+  editButton.addEventListener("click", async () => {
+    if (!projectId) {
+      openForm(project);
+      return;
+    }
+
+    editButton.disabled = true;
+    deleteButton.disabled = true;
+    editButton.textContent = "Cargando...";
+
+    try {
+      const response = await getProjectById(projectId);
+      const latestProject = response?.project || response?.data || response || project;
+      openForm(latestProject);
+    } catch (error) {
+      if (handleUnauthorized(error)) return;
+      openForm(project);
+      showStatus(
+        error.message || "Se cargó la información local del proyecto para editar.",
+        "info"
+      );
+    } finally {
+      editButton.disabled = false;
+      deleteButton.disabled = false;
+      editButton.textContent = "Actualizar";
+    }
   });
 
   deleteButton.addEventListener("click", async () => {

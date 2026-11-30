@@ -146,6 +146,14 @@ export function getProjects() {
   return apiRequest("/projects", { method: "GET" }, { auth: true });
 }
 
+export function getProjectById(projectId) {
+  return apiRequest(
+    `/projects/${encodeURIComponent(projectId)}`,
+    { method: "GET" },
+    { auth: true }
+  );
+}
+
 export function createProject(project) {
   return apiRequest(
     "/projects",
