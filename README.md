@@ -1,8 +1,8 @@
-# BackOffice · Eco
+# BackOffice
 
 Aplicación web ligera desarrollada con **HTML5, CSS3 y JavaScript modular (ES Modules)** para gestionar proyectos personales de portafolio mediante autenticación con JWT y operaciones CRUD completas.
 
-Diseño minimalista en **tonos tierra y eco**, bordes redondeados y diseño responsivo.
+Diseño minimalista en **tonos tierra**, bordes redondeados y diseño responsivo.
 
 ---
 
@@ -31,7 +31,7 @@ BackOffice/
 ├── login.html          # Vista de inicio de sesión
 ├── register.html       # Vista de registro de nuevos usuarios
 ├── home.html           # Panel protegido con CRUD de proyectos y cierre de sesión
-├── styles.css          # Hoja de estilos compartida (paleta tierra/eco y diseño responsivo)
+├── styles.css          # Hoja de estilos compartida (tonos tierra y diseño responsivo)
 └── js/
     ├── api.js          # Cliente Fetch, manejo de token en localStorage y llamadas a la API
     ├── login.js        # Lógica del formulario de inicio de sesión
