@@ -3,23 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BackOffice — Crear cuenta nueva.">
+  <meta name="description" content="BackOffice — Registro de usuario.">
   <title>Registro | BackOffice</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="cinema-frame-top" aria-hidden="true"></div>
-  <div class="anamorphic-flare" aria-hidden="true"></div>
+  <header class="site-navbar">
+    <div class="navbar-inner">
+      <a class="brand-id" href="login.html">
+        <span>BackOffice</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-role">Software Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="login.html">Iniciar sesión</a>
+        <a class="nav-link" href="register.html" aria-current="page">Registro</a>
+        <a class="nav-link" href="https://github.com/Josuesitoio/backoffice" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
 
-  <main class="auth-wrapper">
-    <section class="card" aria-labelledby="register-title">
-      <header class="card-header">
-        <span class="brand-badge">BackOffice</span>
-        <h1 id="register-title">Crear cuenta</h1>
-        <p>Registra tu perfil para gestionar tu catálogo de proyectos</p>
-      </header>
+  <main class="auth-layout">
+    <section class="auth-intro" aria-labelledby="hero-register-title">
+      <span class="section-index">02 / ALTA DE PERFIL</span>
+      <h1 id="hero-register-title" class="hero-display">Registro de autor para portafolio técnico.</h1>
+      <p class="lead-copy">
+        Crea credenciales vinculadas a tu identificador institucional para publicar y mantener tus proyectos de ingeniería.
+      </p>
 
-      <nav class="view-nav" aria-label="Navegación de acceso">
+      <div class="spec-table" aria-label="Requisitos de validación">
+        <div class="spec-row">
+          <span class="spec-key">NOMBRE</span>
+          <span class="spec-val">Mínimo 6 caracteres</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">ID ITSON</span>
+          <span class="spec-val">6 dígitos numéricos</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">CONTRASEÑA</span>
+          <span class="spec-val">Mínimo 6 caracteres</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="register-title">
+      <span class="section-index">NUEVA CUENTA</span>
+      <h2 id="register-title" class="panel-title">Crear cuenta</h2>
+      <p class="panel-subtitle">Completa los parámetros requeridos por la API.</p>
+
+      <nav class="view-nav" aria-label="Selector de acceso">
         <a href="login.html">Iniciar sesión</a>
         <a href="register.html" aria-current="page">Registro</a>
       </nav>
@@ -46,7 +79,7 @@
             id="register-email"
             name="email"
             type="email"
-            placeholder="nombre@correo.com"
+            placeholder="ingeniero@dominio.com"
             autocomplete="email"
             required
           >
@@ -59,7 +92,7 @@
             name="itsonId"
             type="text"
             inputmode="numeric"
-            placeholder="Ej. 216578"
+            placeholder="216578"
             pattern="\d{6}"
             minlength="6"
             maxlength="6"
@@ -84,12 +117,25 @@
       </form>
 
       <footer class="card-footer">
-        <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+        <span>¿Ya cuentas con acceso?</span>
+        <a href="login.html">Iniciar sesión -></a>
       </footer>
     </section>
   </main>
 
-  <div class="cinema-frame-bottom" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="section-index">CONTACTO TÉCNICO</span>
+        <a class="footer-contact-mail" href="mailto:contacto@backoffice.dev">contacto@backoffice.dev</a>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/Josuesitoio/backoffice" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="login.html">Iniciar sesión</a>
+        <span class="footer-edition">Edición 2026</span>
+      </div>
+    </div>
+  </footer>
 
   <script type="module" src="js/register.js"></script>
 </body>

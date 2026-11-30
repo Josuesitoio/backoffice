@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BackOffice — Gestión de proyectos.">
+  <meta name="description" content="BackOffice — Catálogo y gestión técnica de proyectos.">
   <title>Home | BackOffice</title>
   <link rel="stylesheet" href="styles.css">
   <script>
@@ -12,126 +12,205 @@
     }
   </script>
 </head>
-<body class="dashboard-page">
-  <div class="cinema-frame-top" aria-hidden="true"></div>
-  <div class="anamorphic-flare" aria-hidden="true"></div>
+<body>
+  <header class="site-navbar">
+    <div class="navbar-inner">
+      <a class="brand-id" href="home.html">
+        <span>BackOffice</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-role">Systems Portfolio</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación del panel">
+        <a class="nav-link" href="#catalogo" aria-current="page">Proyectos</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+        <button id="logout-btn" class="nav-btn" type="button">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
 
-  <main class="dashboard-wrapper">
-    <header class="card topbar">
-      <div class="topbar-info">
-        <span class="brand-badge">BackOffice</span>
-        <h1>Mis Proyectos</h1>
-        <p id="user-greeting">Cargando sesión...</p>
+  <main class="main-container">
+    <section class="hero-section" aria-labelledby="dashboard-hero-title">
+      <div class="hero-primary">
+        <span class="section-index">00 / CONSOLA DE INGENIERÍA</span>
+        <h1 id="dashboard-hero-title" class="hero-display">Arquitectura y catálogo de proyectos de software.</h1>
+        <p class="lead-copy">
+          Gestión centralizada de repositorios, especificaciones técnicas y stack de producción sincronizados con Portfolio API.
+        </p>
       </div>
 
-      <div class="topbar-actions">
-        <button id="toggle-form-btn" class="btn-primary" type="button">
-          + Agregar proyecto
-        </button>
-        <button id="logout-btn" class="btn-secondary" type="button">
-          Cerrar sesión
-        </button>
-      </div>
-    </header>
-
-    <section id="project-form-section" class="card project-form-card" hidden>
-      <h2 id="form-title" class="section-heading">Agregar proyecto</h2>
-
-      <form id="project-form" class="auth-form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="project-title">Título del proyecto</label>
-            <input
-              id="project-title"
-              name="title"
-              type="text"
-              placeholder="Ej. Portfolio Web"
-              required
-            >
+      <aside class="hero-meta" aria-label="Metadatos de sesión">
+        <div class="spec-table">
+          <div class="spec-row">
+            <span class="spec-key">SESIÓN</span>
+            <span id="user-greeting" class="spec-val">Verificando...</span>
           </div>
-
-          <div class="field">
-            <label for="project-technologies">Tecnologías (separadas por coma)</label>
-            <input
-              id="project-technologies"
-              name="technologies"
-              type="text"
-              placeholder="HTML, CSS, JavaScript"
-            >
+          <div class="spec-row">
+            <span class="spec-key">ESTADO</span>
+            <span class="spec-val"><span class="status-dot" aria-hidden="true"></span>Token activo</span>
           </div>
-
-          <div class="field field-full">
-            <label for="project-description">Descripción</label>
-            <textarea
-              id="project-description"
-              name="description"
-              placeholder="Describe brevemente de qué trata tu proyecto"
-              required
-            ></textarea>
+          <div class="spec-row">
+            <span class="spec-key">ENDPOINT</span>
+            <span class="spec-val">/api/v1/projects</span>
           </div>
-
-          <div class="field">
-            <label for="project-repository">Repositorio (URL opcional)</label>
-            <input
-              id="project-repository"
-              name="repository"
-              type="url"
-              placeholder="https://github.com/usuario/proyecto"
-            >
-          </div>
-
-          <div class="field">
-            <label for="project-images">Imágenes (URLs separadas por coma, opcional)</label>
-            <input
-              id="project-images"
-              name="images"
-              type="text"
-              placeholder="https://ejemplo.com/imagen.png"
-            >
+          <div class="spec-row">
+            <span class="spec-key">CÓDIGO</span>
+            <span class="spec-val">github.com/Josuesitoio</span>
           </div>
         </div>
-
-        <div class="form-actions">
-          <button id="save-project-btn" class="btn-primary" type="submit">
-            Guardar proyecto
-          </button>
-          <button id="cancel-form-btn" class="btn-secondary" type="button">
-            Cancelar
-          </button>
-        </div>
-      </form>
+      </aside>
     </section>
 
-    <section class="card projects-panel" aria-labelledby="projects-panel-title">
-      <div class="panel-header">
-        <h2 id="projects-panel-title">Proyectos registrados</h2>
-        <span id="projects-count" class="count-pill">Cargando...</span>
+    <section id="project-form-section" class="editor-section" hidden>
+      <div class="editor-card">
+        <div class="editor-header">
+          <div>
+            <span class="section-index">ESPECIFICACIÓN DE PROYECTO</span>
+            <h2 id="form-title" class="panel-title">Agregar proyecto</h2>
+          </div>
+        </div>
+
+        <form id="project-form" class="auth-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="project-title">Título del proyecto</label>
+              <input
+                id="project-title"
+                name="title"
+                type="text"
+                placeholder="Ej. Motor distribuido de indexación"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="project-technologies">Stack técnico (separado por comas)</label>
+              <input
+                id="project-technologies"
+                name="technologies"
+                type="text"
+                placeholder="TypeScript, Node.js, PostgreSQL, Docker"
+              >
+            </div>
+
+            <div class="field field-full">
+              <label for="project-description">Problema resuelto y resumen técnico</label>
+              <textarea
+                id="project-description"
+                name="description"
+                placeholder="Describe el problema de ingeniería resuelto, la arquitectura implementada y el alcance."
+                required
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="project-repository">Repositorio (URL opcional)</label>
+              <input
+                id="project-repository"
+                name="repository"
+                type="url"
+                placeholder="https://github.com/usuario/proyecto"
+              >
+            </div>
+
+            <div class="field">
+              <label for="project-images">Diagrama o captura (URLs separadas por coma)</label>
+              <input
+                id="project-images"
+                name="images"
+                type="text"
+                placeholder="https://ejemplo.com/arquitectura.png"
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="save-project-btn" class="btn-primary" type="submit">
+              Guardar proyecto
+            </button>
+            <button id="cancel-form-btn" class="btn-secondary" type="button">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section" aria-labelledby="projects-panel-title">
+      <div class="catalog-header">
+        <div>
+          <span class="section-index">01 / PROYECTOS SELECCIONADOS</span>
+          <h2 id="projects-panel-title" class="section-title">Proyectos registrados</h2>
+        </div>
+
+        <div class="catalog-header-right">
+          <span id="projects-count" class="mono-counter">[CARGANDO...]</span>
+          <button id="toggle-form-btn" class="btn-primary" type="button">
+            Agregar proyecto
+          </button>
+        </div>
       </div>
 
       <div id="projects-status" class="status-message" role="alert" aria-live="polite"></div>
 
       <div id="projects-empty" class="empty-state" hidden>
-        No hay proyectos registrados todavía. Haz clic en <strong>+ Agregar proyecto</strong> para crear el primero.
+        No existen proyectos documentados en esta cuenta. Selecciona <strong>Agregar proyecto</strong> para registrar el primer caso técnico.
       </div>
 
       <div id="projects-grid" class="projects-grid"></div>
     </section>
   </main>
 
-  <div class="cinema-frame-bottom" aria-hidden="true"></div>
+  <footer id="contacto" class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="section-index">CONTACTO DIRECTO</span>
+        <a class="footer-contact-mail" href="mailto:contacto@backoffice.dev">contacto@backoffice.dev</a>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/Josuesitoio/backoffice" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-link" href="#catalogo">Catálogo</a>
+        <span class="footer-edition">Actualizado 2026</span>
+      </div>
+    </div>
+  </footer>
 
   <template id="project-card-template">
     <article class="project-card">
-      <img class="project-image" alt="" hidden>
-      <h3 class="project-title"></h3>
-      <p class="project-description"></p>
-      <div class="project-techs"></div>
-      <a class="project-repo-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-        Ver repositorio ↗
-      </a>
-      <div class="project-actions">
-        <button class="btn-secondary btn-edit-project" type="button">Actualizar</button>
-        <button class="btn-danger btn-delete-project" type="button">Eliminar</button>
+      <div class="project-media">
+        <span class="project-index-tag">PRJ-01</span>
+        <span class="project-diagram-placeholder">VISTA TÉCNICA // SIN CAPTURA</span>
+        <img class="project-image" alt="" hidden>
+      </div>
+
+      <div class="project-body">
+        <div class="project-head">
+          <h3 class="project-title"></h3>
+        </div>
+
+        <p class="project-description"></p>
+
+        <div class="project-metrics">
+          <div class="metric-cell">
+            <span class="metric-val metric-stack-count">0</span>
+            <span class="metric-label">TECNOLOGÍAS</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val metric-repo-state">PRIVADO</span>
+            <span class="metric-label">REPOSITORIO</span>
+          </div>
+        </div>
+
+        <div class="project-meta-footer">
+          <div class="project-techs"></div>
+          <a class="project-repo-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            Repositorio ->
+          </a>
+        </div>
+
+        <div class="project-actions">
+          <button class="btn-secondary btn-edit-project" type="button">Actualizar</button>
+          <button class="btn-danger btn-delete-project" type="button">Eliminar</button>
+        </div>
       </div>
     </article>
   </template>

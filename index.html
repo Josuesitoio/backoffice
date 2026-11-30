@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BackOffice — Acceso al portal.">
+  <meta name="description" content="BackOffice — Gestión técnica de portafolio.">
   <title>BackOffice</title>
   <link rel="stylesheet" href="styles.css">
   <script>
@@ -12,20 +12,31 @@
   </script>
 </head>
 <body>
-  <div class="cinema-frame-top" aria-hidden="true"></div>
-  <div class="anamorphic-flare" aria-hidden="true"></div>
+  <header class="site-navbar">
+    <div class="navbar-inner">
+      <a class="brand-id" href="login.html">
+        <span>BackOffice</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-role">Portfolio Architecture</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="login.html">Iniciar sesión</a>
+        <a class="nav-link" href="register.html">Registro</a>
+      </nav>
+    </div>
+  </header>
 
-  <main class="auth-wrapper">
-    <section class="card" aria-labelledby="redirect-title">
-      <header class="card-header">
-        <span class="brand-badge">BackOffice</span>
-        <h1 id="redirect-title">Cargando portal</h1>
-      </header>
-      <p class="redirect-note">Preparando escena...</p>
+  <main class="auth-layout">
+    <section class="auth-intro" aria-labelledby="redirect-title">
+      <span class="section-index">00 / ENRUTAMIENTO</span>
+      <h1 id="redirect-title" class="hero-display">Verificando sesión activa</h1>
+      <p class="lead-copy">Redirigiendo automáticamente al módulo correspondiente.</p>
+    </section>
+
+    <section class="auth-panel">
+      <p class="panel-subtitle">Si la redirección automática no se ejecuta, continúa manualmente.</p>
       <a class="btn-primary" href="login.html">Ir a Iniciar sesión</a>
     </section>
   </main>
-
-  <div class="cinema-frame-bottom" aria-hidden="true"></div>
 </body>
 </html>

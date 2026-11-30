@@ -59,10 +59,10 @@ function clearStatus() {
 function renderUserGreeting() {
   const user = getStoredUser();
   if (user?.name) {
-    const idLabel = user.itsonId ? ` · ID ${user.itsonId}` : "";
-    userGreeting.textContent = `Sesión activa: ${user.name}${idLabel}`;
+    const idLabel = user.itsonId ? ` / ID ${user.itsonId}` : "";
+    userGreeting.textContent = `${user.name}${idLabel}`;
   } else {
-    userGreeting.textContent = "Sesión activa en BackOffice";
+    userGreeting.textContent = "Usuario autenticado";
   }
 }
 
@@ -88,7 +88,7 @@ function openForm(project = null) {
 
   projectFormSection.hidden = false;
   toggleFormButton.textContent = "Ocultar formulario";
-  projectFormSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  projectFormSection.scrollIntoView({ behavior: "auto", block: "nearest" });
   titleInput.focus();
 }
 
@@ -98,7 +98,7 @@ function closeForm() {
   formTitle.textContent = "Agregar proyecto";
   saveProjectButton.textContent = "Guardar proyecto";
   projectFormSection.hidden = true;
-  toggleFormButton.textContent = "+ Agregar proyecto";
+  toggleFormButton.textContent = "Agregar proyecto";
 }
 
 function parseCommaList(value) {
@@ -108,12 +108,16 @@ function parseCommaList(value) {
     .filter(Boolean);
 }
 
-function buildProjectCard(project) {
+function buildProjectCard(project, index) {
   const fragment = projectTemplate.content.cloneNode(true);
   const card = fragment.querySelector(".project-card");
+  const indexTagEl = fragment.querySelector(".project-index-tag");
+  const placeholderEl = fragment.querySelector(".project-diagram-placeholder");
   const imageEl = fragment.querySelector(".project-image");
   const titleEl = fragment.querySelector(".project-title");
   const descriptionEl = fragment.querySelector(".project-description");
+  const stackCountEl = fragment.querySelector(".metric-stack-count");
+  const repoStateEl = fragment.querySelector(".metric-repo-state");
   const techListEl = fragment.querySelector(".project-techs");
   const repoLinkEl = fragment.querySelector(".project-repo-link");
   const editButton = fragment.querySelector(".btn-edit-project");
@@ -121,22 +125,33 @@ function buildProjectCard(project) {
 
   const projectId = project._id || project.id;
   card.dataset.projectId = projectId || "";
+  if (indexTagEl) {
+    indexTagEl.textContent = `PRJ-${String(index + 1).padStart(2, "0")}`;
+  }
+
   titleEl.textContent = project.title || "Proyecto sin título";
-  descriptionEl.textContent = project.description || "Sin descripción.";
+  descriptionEl.textContent = project.description || "Sin descripción registrada.";
 
   const firstImage = Array.isArray(project.images) ? project.images.find(Boolean) : null;
   if (firstImage) {
     imageEl.src = firstImage;
-    imageEl.alt = `Vista previa de ${project.title || "proyecto"}`;
+    imageEl.alt = `Vista técnica de ${project.title || "proyecto"}`;
     imageEl.hidden = false;
+    if (placeholderEl) placeholderEl.hidden = true;
     imageEl.addEventListener("error", () => {
       imageEl.hidden = true;
+      if (placeholderEl) placeholderEl.hidden = false;
     });
   } else {
     imageEl.hidden = true;
+    if (placeholderEl) placeholderEl.hidden = false;
   }
 
   const technologies = Array.isArray(project.technologies) ? project.technologies : [];
+  if (stackCountEl) {
+    stackCountEl.textContent = String(technologies.length).padStart(2, "0");
+  }
+
   techListEl.innerHTML = "";
   technologies.forEach((tech) => {
     const pill = document.createElement("span");
@@ -148,8 +163,10 @@ function buildProjectCard(project) {
   if (project.repository) {
     repoLinkEl.href = project.repository;
     repoLinkEl.hidden = false;
+    if (repoStateEl) repoStateEl.textContent = "PUBLICADO";
   } else {
     repoLinkEl.hidden = true;
+    if (repoStateEl) repoStateEl.textContent = "NO DEFINIDO";
   }
 
   editButton.addEventListener("click", async () => {
@@ -213,7 +230,8 @@ function buildProjectCard(project) {
 function renderProjects(projects) {
   projectsGrid.innerHTML = "";
   const total = projects.length;
-  projectsCount.textContent = `${total} ${total === 1 ? "proyecto" : "proyectos"}`;
+  const padded = String(total).padStart(2, "0");
+  projectsCount.textContent = `[${padded} ${total === 1 ? "PROYECTO" : "PROYECTOS"}]`;
 
   if (total === 0) {
     projectsEmpty.hidden = false;
@@ -221,14 +239,14 @@ function renderProjects(projects) {
   }
 
   projectsEmpty.hidden = true;
-  projects.forEach((project) => {
-    projectsGrid.appendChild(buildProjectCard(project));
+  projects.forEach((project, index) => {
+    projectsGrid.appendChild(buildProjectCard(project, index));
   });
 }
 
 async function loadProjects() {
   projectsEmpty.hidden = true;
-  projectsCount.textContent = "Cargando...";
+  projectsCount.textContent = "[CARGANDO...]";
 
   try {
     const result = await getProjects();
@@ -236,7 +254,7 @@ async function loadProjects() {
     renderProjects(list);
   } catch (error) {
     if (handleUnauthorized(error)) return;
-    projectsCount.textContent = "0 proyectos";
+    projectsCount.textContent = "[00 PROYECTOS]";
     projectsEmpty.hidden = false;
     showStatus(error.message || "Error al cargar los proyectos.", "error");
   }
