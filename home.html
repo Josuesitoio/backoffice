@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BackOffice — Vista Home restringida.">
+  <meta http-equiv="refresh" content="0; url=login.html">
+  <title>Home | BackOffice</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.location.replace("login.html");
+  </script>
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="card" aria-labelledby="home-title">
+      <header class="card-header">
+        <span class="brand-badge">Acceso restringido</span>
+        <h1 id="home-title">Home no disponible</h1>
+      </header>
+      <p class="redirect-note">
+        Esta vista es inaccesible. Redirigiendo a inicio de sesión...
+      </p>
+      <a class="btn-primary" href="login.html">Volver a Iniciar sesión</a>
+    </section>
+  </main>
+</body>
+</html>

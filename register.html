@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BackOffice — Crear cuenta nueva.">
+  <title>Registro | BackOffice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="card" aria-labelledby="register-title">
+      <header class="card-header">
+        <span class="brand-badge">BackOffice · Eco</span>
+        <h1 id="register-title">Crear cuenta</h1>
+        <p>Completa los campos para registrarte</p>
+      </header>
+
+      <nav class="view-nav" aria-label="Navegación de acceso">
+        <a href="login.html">Iniciar sesión</a>
+        <a href="register.html" aria-current="page">Registro</a>
+      </nav>
+
+      <form class="auth-form" action="home.html">
+        <div class="field">
+          <label for="register-name">Nombre completo</label>
+          <input
+            id="register-name"
+            name="name"
+            type="text"
+            placeholder="Tu nombre"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="register-email">Correo electrónico</label>
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            placeholder="nombre@correo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="register-password">Contraseña</label>
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            placeholder="Mínimo 6 caracteres"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <button class="btn-primary" type="submit">Registrarse</button>
+      </form>
+
+      <footer class="card-footer">
+        <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.querySelector(".auth-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>
