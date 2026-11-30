@@ -21,15 +21,18 @@
         <a href="register.html" aria-current="page">Registro</a>
       </nav>
 
-      <form class="auth-form" action="home.html">
+      <div id="register-status" class="status-message" role="alert" aria-live="polite"></div>
+
+      <form id="register-form" class="auth-form">
         <div class="field">
           <label for="register-name">Nombre completo</label>
           <input
             id="register-name"
             name="name"
             type="text"
-            placeholder="Tu nombre"
+            placeholder="Mínimo 6 caracteres"
             autocomplete="name"
+            minlength="6"
             required
           >
         </div>
@@ -47,6 +50,21 @@
         </div>
 
         <div class="field">
+          <label for="register-itson-id">ID ITSON (6 dígitos)</label>
+          <input
+            id="register-itson-id"
+            name="itsonId"
+            type="text"
+            inputmode="numeric"
+            placeholder="Ej. 216578"
+            pattern="\d{6}"
+            minlength="6"
+            maxlength="6"
+            required
+          >
+        </div>
+
+        <div class="field">
           <label for="register-password">Contraseña</label>
           <input
             id="register-password"
@@ -59,7 +77,7 @@
           >
         </div>
 
-        <button class="btn-primary" type="submit">Registrarse</button>
+        <button id="register-submit" class="btn-primary" type="submit">Registrarse</button>
       </form>
 
       <footer class="card-footer">
@@ -68,11 +86,6 @@
     </section>
   </main>
 
-  <script>
-    document.querySelector(".auth-form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      window.location.href = "home.html";
-    });
-  </script>
+  <script type="module" src="js/register.js"></script>
 </body>
 </html>

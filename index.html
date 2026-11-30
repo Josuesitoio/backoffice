@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BackOffice — Acceso al portal.">
-  <meta http-equiv="refresh" content="0; url=login.html">
   <title>BackOffice</title>
   <link rel="stylesheet" href="styles.css">
   <script>
-    window.location.replace("login.html");
+    const token = localStorage.getItem("authToken");
+    window.location.replace(token ? "home.html" : "login.html");
   </script>
 </head>
 <body>
@@ -18,7 +18,7 @@
         <span class="brand-badge">BackOffice · Eco</span>
         <h1 id="redirect-title">Cargando portal</h1>
       </header>
-      <p class="redirect-note">Redirigiendo a la vista de inicio de sesión...</p>
+      <p class="redirect-note">Redirigiendo...</p>
       <a class="btn-primary" href="login.html">Ir a Iniciar sesión</a>
     </section>
   </main>

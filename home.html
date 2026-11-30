@@ -3,26 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BackOffice — Vista Home restringida.">
-  <meta http-equiv="refresh" content="0; url=login.html">
+  <meta name="description" content="BackOffice — Gestión de proyectos.">
   <title>Home | BackOffice</title>
   <link rel="stylesheet" href="styles.css">
   <script>
-    window.location.replace("login.html");
+    if (!localStorage.getItem("authToken")) {
+      window.location.replace("login.html");
+    }
   </script>
 </head>
-<body>
-  <main class="auth-wrapper">
-    <section class="card" aria-labelledby="home-title">
-      <header class="card-header">
-        <span class="brand-badge">Acceso restringido</span>
-        <h1 id="home-title">Home no disponible</h1>
-      </header>
-      <p class="redirect-note">
-        Esta vista es inaccesible. Redirigiendo a inicio de sesión...
-      </p>
-      <a class="btn-primary" href="login.html">Volver a Iniciar sesión</a>
+<body class="dashboard-page">
+  <main class="dashboard-wrapper">
+    <header class="card topbar">
+      <div class="topbar-info">
+        <span class="brand-badge">BackOffice · Eco</span>
+        <h1>Mis Proyectos</h1>
+        <p id="user-greeting">Cargando sesión...</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="toggle-form-btn" class="btn-primary" type="button">
+          + Agregar proyecto
+        </button>
+        <button id="logout-btn" class="btn-secondary" type="button">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <section id="project-form-section" class="card project-form-card" hidden>
+      <h2 id="form-title" class="section-heading">Agregar proyecto</h2>
+
+      <form id="project-form" class="auth-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="project-title">Título del proyecto</label>
+            <input
+              id="project-title"
+              name="title"
+              type="text"
+              placeholder="Ej. Portfolio Web"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="project-technologies">Tecnologías (separadas por coma)</label>
+            <input
+              id="project-technologies"
+              name="technologies"
+              type="text"
+              placeholder="HTML, CSS, JavaScript"
+            >
+          </div>
+
+          <div class="field field-full">
+            <label for="project-description">Descripción</label>
+            <textarea
+              id="project-description"
+              name="description"
+              placeholder="Describe brevemente de qué trata tu proyecto"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="project-repository">Repositorio (URL opcional)</label>
+            <input
+              id="project-repository"
+              name="repository"
+              type="url"
+              placeholder="https://github.com/usuario/proyecto"
+            >
+          </div>
+
+          <div class="field">
+            <label for="project-images">Imágenes (URLs separadas por coma, opcional)</label>
+            <input
+              id="project-images"
+              name="images"
+              type="text"
+              placeholder="https://ejemplo.com/imagen.png"
+            >
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="save-project-btn" class="btn-primary" type="submit">
+            Guardar proyecto
+          </button>
+          <button id="cancel-form-btn" class="btn-secondary" type="button">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card projects-panel" aria-labelledby="projects-panel-title">
+      <div class="panel-header">
+        <h2 id="projects-panel-title">Proyectos registrados</h2>
+        <span id="projects-count" class="count-pill">Cargando...</span>
+      </div>
+
+      <div id="projects-status" class="status-message" role="alert" aria-live="polite"></div>
+
+      <div id="projects-empty" class="empty-state" hidden>
+        No hay proyectos registrados todavía. Haz clic en <strong>+ Agregar proyecto</strong> para crear el primero.
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
     </section>
   </main>
+
+  <template id="project-card-template">
+    <article class="project-card">
+      <img class="project-image" alt="" hidden>
+      <h3 class="project-title"></h3>
+      <p class="project-description"></p>
+      <div class="project-techs"></div>
+      <a class="project-repo-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        Ver repositorio ↗
+      </a>
+      <div class="project-actions">
+        <button class="btn-secondary btn-edit-project" type="button">Actualizar</button>
+        <button class="btn-danger btn-delete-project" type="button">Eliminar</button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
