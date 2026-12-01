@@ -68,8 +68,6 @@
             type="text"
             placeholder="Mínimo 6 caracteres"
             autocomplete="name"
-            minlength="6"
-            required
           >
         </div>
 
@@ -78,10 +76,9 @@
           <input
             id="register-email"
             name="email"
-            type="email"
+            type="text"
             placeholder="ingeniero@dominio.com"
             autocomplete="email"
-            required
           >
         </div>
 
@@ -93,10 +90,6 @@
             type="text"
             inputmode="numeric"
             placeholder="216578"
-            pattern="\d{6}"
-            minlength="6"
-            maxlength="6"
-            required
           >
         </div>
 
@@ -108,8 +101,6 @@
             type="password"
             placeholder="Mínimo 6 caracteres"
             autocomplete="new-password"
-            minlength="6"
-            required
           >
         </div>
 
@@ -137,6 +128,7 @@
     </div>
   </footer>
 
-  <script type="module" src="js/register.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
 </body>
 </html>
