@@ -27,8 +27,12 @@ let editingId = null;
 // Mostrar nombre del usuario guardado
 const userText = localStorage.getItem("authUser");
 let user = null;
-if (userText) {
-  user = JSON.parse(userText);
+try {
+  if (userText) {
+    user = JSON.parse(userText);
+  }
+} catch (e) {
+  localStorage.removeItem("authUser");
 }
 
 if (user && user.name) {
@@ -73,6 +77,7 @@ function openForm(project) {
 
   projectFormSection.hidden = false;
   toggleFormButton.textContent = "Ocultar formulario";
+  projectFormSection.scrollIntoView();
 }
 
 // Cerrar formulario

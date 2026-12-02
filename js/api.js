@@ -34,7 +34,9 @@ async function loginUser(email, password) {
   }
 
   localStorage.setItem("authToken", data.token);
-  localStorage.setItem("authUser", JSON.stringify(data.user));
+  if (data.user) {
+    localStorage.setItem("authUser", JSON.stringify(data.user));
+  }
   return data;
 }
 
